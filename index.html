@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>날씨 앱</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Lucide 아이콘 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body>
+
+    <main id="wrap">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <header class="header">
+
+            <div class="location">
+                <i data-lucide="map-pin"></i>
+                <span>현재 위치</span>
+            </div>
+
+            <button id="refreshBtn" aria-label="새로고침">
+                <i data-lucide="refresh-cw"></i>
+            </button>
+
+        </header>
+
+
+        <!-- =========================
+             오늘의 날씨
+        ========================== -->
+
+        <section class="today-weather">
+
+            <h1 class="today-title">오늘의 날씨</h1>
+
+            <!-- =========================
+     오늘의 내 기분
+========================== -->
+
+<section class="mood-weather">
+
+    <h2 class="mood-title">
+        오늘의 내 기분은 어떤가요?
+    </h2>
+
+    <div class="mood-list">
+
+        <!-- 행복 -->
+
+        <button type="button"
+                class="mood-btn"
+                data-mood="happy"
+                aria-pressed="false">
+
+            <i data-lucide="sun"></i>
+
+            <span>행복</span>
+
+        </button>
+
+
+        <!-- 좋음 -->
+
+        <button type="button"
+                class="mood-btn"
+                data-mood="good"
+                aria-pressed="false">
+
+            <i data-lucide="cloud-sun"></i>
+
+            <span>좋음</span>
+
+        </button>
+
+
+        <!-- 보통 -->
+
+        <button type="button"
+                class="mood-btn"
+                data-mood="normal"
+                aria-pressed="false">
+
+            <i data-lucide="cloud"></i>
+
+            <span>보통</span>
+
+        </button>
+
+
+        <!-- 우울 -->
+
+        <button type="button"
+                class="mood-btn"
+                data-mood="sad"
+                aria-pressed="false">
+
+            <i data-lucide="cloud-rain"></i>
+
+            <span>우울</span>
+
+        </button>
+
+
+        <!-- 화남 -->
+
+        <button type="button"
+                class="mood-btn"
+                data-mood="angry"
+                aria-pressed="false">
+
+            <i data-lucide="cloud-lightning"></i>
+
+            <span>화남</span>
+
+        </button>
+
+    </div>
+
+
+    <!-- 기분에 따른 안내 문구 -->
+
+    <p id="moodMessage" aria-live="polite">
+
+        오늘의 기분을 선택해 주세요.
+
+    </p>
+
+</section>
+
+            <div class="today-content">
+
+                <div class="today-info">
+
+                    <div class="temperature">
+                        <span id="temperature">--</span>
+                        <span class="temperature-unit">°C</span>
+                    </div>
+
+                    <p id="weatherStatus" aria-live="polite">
+                        날씨 정보를 불러오는 중
+                    </p>
+
+                    <div class="min-max">
+
+                        <span>
+                            최고 <strong id="maxTemp">--</strong>°
+                        </span>
+
+                        <span class="separator">/</span>
+
+                        <span>
+                            최저 <strong id="minTemp">--</strong>°
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div id="weatherIcon" class="weather-icon">
+                    <i data-lucide="cloud-sun"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             시간대별 기온
+        ========================== -->
+
+        <section class="hourly-weather">
+
+            <div class="section-header">
+
+                <h2>시간대별 기온</h2>
+
+                <span>24시간 예보</span>
+
+            </div>
+
+            <div class="hourly-scroll">
+
+                <div id="hourlyChart">
+                    <p class="loading-text">
+                        기온 데이터를 불러오는 중
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             상세 날씨 정보
+        ========================== -->
+
+        <section class="detail-weather">
+
+            <h2 class="section-title">상세 날씨 정보</h2>
+
+            <div class="weather-grid">
+
+                <!-- 습도 -->
+
+                <article class="weather-card">
+
+                    <div class="card-title">
+                        <i data-lucide="droplets"></i>
+                        <span>습도</span>
+                    </div>
+
+                    <div class="card-value">
+                        <span id="humidity">--</span>
+                        <small>%</small>
+                    </div>
+
+                </article>
+
+
+                <!-- 강수량 -->
+
+                <article class="weather-card">
+
+                    <div class="card-title">
+                        <i data-lucide="cloud-rain"></i>
+                        <span>강수량</span>
+                    </div>
+
+                    <div class="card-value">
+                        <span id="precipitation">--</span>
+                        <small>mm</small>
+                    </div>
+
+                </article>
+
+
+                <!-- 기압 -->
+
+                <article class="weather-card">
+
+                    <div class="card-title">
+                        <i data-lucide="gauge"></i>
+                        <span>기압</span>
+                    </div>
+
+                    <div class="card-value">
+                        <span id="pressure">--</span>
+                        <small>hPa</small>
+                    </div>
+
+                </article>
+
+
+                <!-- 적설량 -->
+
+                <article class="weather-card">
+
+                    <div class="card-title">
+                        <i data-lucide="snowflake"></i>
+                        <span>적설량</span>
+                    </div>
+
+                    <div class="card-value">
+                        <span id="snowDepth">--</span>
+                        <small>cm</small>
+                    </div>
+
+                </article>
+
+
+                <!-- 가시거리 -->
+
+                <article class="weather-card">
+
+                    <div class="card-title">
+                        <i data-lucide="eye"></i>
+                        <span>가시거리</span>
+                    </div>
+
+                    <div class="card-value">
+                        <span id="visibility">--</span>
+                        <small>km</small>
+                    </div>
+
+                </article>
+
+
+                <!-- UV 지수 -->
+
+                <article class="weather-card">
+
+                    <div class="card-title">
+                        <i data-lucide="sun"></i>
+                        <span>UV 지수</span>
+                    </div>
+
+                    <div class="card-value">
+                        <span id="uvIndex">--</span>
+                    </div>
+
+                </article>
+
+
+                <!-- 파도 높이 -->
+
+                <article class="weather-card full-width">
+
+                    <div class="card-title">
+                        <i data-lucide="waves"></i>
+                        <span>파도 높이</span>
+                    </div>
+
+                    <div class="card-value">
+                        <span id="waveHeight">--</span>
+                        <small>m</small>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer class="footer">
+
+            <p id="updateTime">업데이트 대기 중</p>
+
+            <p>
+                Powered by
+                <a href="https://open-meteo.com/">
+                    Open-Meteo
+                </a>
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="./js/main.js"></script>
+
+</body>
+</html>
